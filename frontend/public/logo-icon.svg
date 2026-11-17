@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#168BFF" />
+      <stop offset="100%" stop-color="#0052A3" />
+    </linearGradient>
+    <linearGradient id="metalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="50%" stop-color="#BFC5CC" />
+      <stop offset="100%" stop-color="#626A74" />
+    </linearGradient>
+    <linearGradient id="cellGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#168BFF" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#168BFF" stop-opacity="0.2" />
+    </linearGradient>
+  </defs>
+
+  <!-- Battery Terminals Top -->
+  <rect x="30" y="8" width="12" height="6" rx="2" fill="#BFC5CC" stroke="#090B0D" stroke-width="1.5" />
+  <rect x="58" y="8" width="12" height="6" rx="2" fill="#BFC5CC" stroke="#090B0D" stroke-width="1.5" />
+  <!-- Terminal Plus/Minus indicators -->
+  <path d="M62 5V9M60 7H64" stroke="#168BFF" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M34 7H38" stroke="#BFC5CC" stroke-width="1.5" stroke-linecap="round" />
+
+  <!-- Outer Shield Frame (Automotive Heavy Duty) -->
+  <path d="M50 14L86 25V55C86 73 70 88 50 94C30 88 14 73 14 55V25L50 14Z" fill="#111315" stroke="url(#metalGrad)" stroke-width="3" stroke-linejoin="round" />
+
+  <!-- Inner Dynamic Shield -->
+  <path d="M50 19L80 28V53C80 68 67 81 50 87C33 81 20 68 20 53V28L50 19Z" fill="#16191D" stroke="#282F38" stroke-width="1.5" />
+
+  <!-- Power Cell Bars -->
+  <line x1="28" y1="44" x2="38" y2="44" stroke="#282F38" stroke-width="3" stroke-linecap="round" />
+  <line x1="62" y1="44" x2="72" y2="44" stroke="#282F38" stroke-width="3" stroke-linecap="round" />
+  <line x1="28" y1="52" x2="35" y2="52" stroke="#282F38" stroke-width="3" stroke-linecap="round" />
+  <line x1="65" y1="52" x2="72" y2="52" stroke="#282F38" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Central High-Torque Lightning Bolt & S-Monogram -->
+  <path d="M55 24L34 50H49L42 76L67 46H51L55 24Z" fill="url(#shieldGrad)" filter="drop-shadow(0 0 6px rgba(22, 139, 255, 0.7))" />
+</svg>

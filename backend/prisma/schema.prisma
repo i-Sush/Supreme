@@ -1,0 +1,182 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  SUPERADMIN
+}
+
+enum EnquiryStatus {
+  PENDING
+  CONTACTED
+  COMPLETED
+  REJECTED
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  role         Role      @default(ADMIN)
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@map("users")
+}
+
+model Brand {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  logoUrl     String?
+  websiteUrl  String?
+  isActive    Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@map("brands")
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  icon        String?
+  isActive    Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@map("categories")
+}
+
+model Product {
+  id                   String   @id @default(cuid())
+  name                 String
+  slug                 String   @unique
+  description          String
+  shortDescription     String?
+  brandId              String
+  brand                Brand    @relation(fields: [brandId], references: [id], onDelete: Restrict)
+  categoryId           String
+  category             Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  imageUrl             String
+  galleryImages        Json?    @default("[]")
+  specifications       Json?    @default("{}")
+  vehicleCompatibility Json?    @default("[]")
+  isAvailable          Boolean  @default(true)
+  isFeatured           Boolean  @default(false)
+  isPublished          Boolean  @default(true)
+  price                Decimal? @db.Decimal(10, 2)
+  warrantyMonths       Int?     @default(24)
+  capacityAh           String?
+  voltage              String?  @default("12V")
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@index([brandId])
+  @@index([categoryId])
+  @@index([isPublished])
+  @@map("products")
+}
+
+model Service {
+  id               String   @id @default(cuid())
+  name             String
+  slug             String   @unique
+  description      String
+  shortDescription String?
+  icon             String?
+  imageUrl         String?
+  category         String   @default("General Repair")
+  isFeatured       Boolean  @default(false)
+  isPublished      Boolean  @default(true)
+  sortOrder        Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([isPublished])
+  @@map("services")
+}
+
+model Enquiry {
+  id                String        @id @default(cuid())
+  customerName      String
+  phone             String
+  email             String?
+  serviceInterested String?
+  vehicleType       String?
+  message           String
+  status            EnquiryStatus @default(PENDING)
+  adminNotes        String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@index([status])
+  @@map("enquiries")
+}
+
+model GalleryImage {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  imageUrl    String
+  category    String?  @default("Workshop")
+  isPublished Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("gallery_images")
+}
+
+model Testimonial {
+  id                    String   @id @default(cuid())
+  customerName          String
+  customerDesignation   String?
+  rating                Int      @default(5)
+  content               String
+  vehicleOrBatteryModel String?
+  isPublished           Boolean  @default(true)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@map("testimonials")
+}
+
+model BusinessSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  group     String   @default("GENERAL")
+  updatedAt DateTime @updatedAt
+
+  @@map("business_settings")
+}
+
+model SocialLink {
+  id        String   @id @default(cuid())
+  platform  String
+  url       String
+  icon      String?
+  isActive  Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("social_links")
+}
