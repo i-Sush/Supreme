@@ -130,7 +130,7 @@ export const AdminProductForm: React.FC = () => {
             }
           }
         })
-        .catch((err) => {
+        .catch(() => {
           setServerError('Failed to fetch existing product details.');
         })
         .finally(() => {
@@ -240,7 +240,7 @@ export const AdminProductForm: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="text-center py-20 text-supreme-silver text-xs uppercase tracking-wider">
+      <div className="text-center py-20 text-supreme-grey text-xs font-heading uppercase tracking-wider">
         Loading product data...
       </div>
     );
@@ -249,22 +249,27 @@ export const AdminProductForm: React.FC = () => {
   return (
     <div className="space-y-6 max-w-4xl mx-auto pb-16">
       {/* Top Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between border-b border-[#D5CDC0] pb-6">
         <div className="flex items-center gap-3">
           <Link
             to="/admin/products"
-            className="p-2 rounded-lg bg-supreme-charcoal border border-supreme-border text-supreme-grey hover:text-white"
+            className="p-2 rounded-xs bg-white border border-[#D5CDC0] text-supreme-grey hover:text-supreme-charcoal transition-colors shadow-sm"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
-          <h1 className="text-2xl font-heading font-extrabold uppercase text-white">
-            {isEdit ? 'Edit Battery Product' : 'Add New Battery'}
-          </h1>
+          <div>
+            <span className="text-xs font-heading font-bold uppercase tracking-badge text-supreme-copper block">
+              Inventory Editor
+            </span>
+            <h1 className="text-2xl font-heading font-extrabold uppercase text-supreme-charcoal tracking-tight">
+              {isEdit ? 'Modify Battery Model' : 'Register New Battery Unit'}
+            </h1>
+          </div>
         </div>
       </div>
 
       {serverError && (
-        <div className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-center gap-2">
+        <div className="p-3.5 rounded-xs bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 flex-shrink-0" />
           <span>{serverError}</span>
         </div>
@@ -273,20 +278,20 @@ export const AdminProductForm: React.FC = () => {
       {/* Product Form */}
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         {/* Core Attributes Card */}
-        <div className="bg-supreme-charcoal border border-supreme-border rounded-xl p-6 space-y-4">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-supreme-blue border-b border-supreme-border pb-2">
-            1. Core Information
+        <div className="bg-white border border-[#D5CDC0] rounded-sm p-6 sm:p-7 space-y-4 shadow-sm">
+          <h2 className="text-xs font-heading font-bold uppercase tracking-badge text-supreme-copper border-b border-[#EAE4D7] pb-2">
+            1. Brand, Model & Descriptions
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Brand */}
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-                Battery Brand <span className="text-supreme-blue">*</span>
+              <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+                Manufacturer Brand <span className="text-supreme-copper">*</span>
               </label>
               <select
                 {...register('brandId')}
-                className="w-full px-3 py-2.5 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs sm:text-sm focus:outline-none focus:border-supreme-blue"
+                className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs sm:text-sm focus:outline-none focus:border-supreme-copper"
               >
                 <option value="">Select Brand</option>
                 {brands.map((b) => (
@@ -296,18 +301,18 @@ export const AdminProductForm: React.FC = () => {
                 ))}
               </select>
               {errors.brandId && (
-                <p className="text-rose-400 text-[11px] mt-1">{errors.brandId.message}</p>
+                <p className="text-red-600 text-[11px] mt-1 font-sans">{errors.brandId.message}</p>
               )}
             </div>
 
             {/* Category */}
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-                Category <span className="text-supreme-blue">*</span>
+              <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+                Vehicle Category <span className="text-supreme-copper">*</span>
               </label>
               <select
                 {...register('categoryId')}
-                className="w-full px-3 py-2.5 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs sm:text-sm focus:outline-none focus:border-supreme-blue"
+                className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs sm:text-sm focus:outline-none focus:border-supreme-copper"
               >
                 <option value="">Select Category</option>
                 {categories.map((c) => (
@@ -317,7 +322,7 @@ export const AdminProductForm: React.FC = () => {
                 ))}
               </select>
               {errors.categoryId && (
-                <p className="text-rose-400 text-[11px] mt-1">{errors.categoryId.message}</p>
+                <p className="text-red-600 text-[11px] mt-1 font-sans">{errors.categoryId.message}</p>
               )}
             </div>
           </div>
@@ -325,117 +330,117 @@ export const AdminProductForm: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Product Name */}
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-                Product Name <span className="text-supreme-blue">*</span>
+              <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+                Battery Name / Model Code <span className="text-supreme-copper">*</span>
               </label>
               <input
                 type="text"
                 {...register('name')}
                 placeholder="e.g. Amaron Hi-Life Flo (BH42B20L)"
-                className="w-full px-3 py-2.5 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs sm:text-sm focus:outline-none focus:border-supreme-blue"
+                className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs sm:text-sm focus:outline-none focus:border-supreme-copper"
               />
               {errors.name && (
-                <p className="text-rose-400 text-[11px] mt-1">{errors.name.message}</p>
+                <p className="text-red-600 text-[11px] mt-1 font-sans">{errors.name.message}</p>
               )}
             </div>
 
             {/* Slug */}
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-                URL Slug <span className="text-supreme-muted font-normal">(Auto-generated if empty)</span>
+              <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+                URL Slug <span className="text-supreme-grey text-[10px] font-normal font-sans">(Auto-generated if blank)</span>
               </label>
               <input
                 type="text"
                 {...register('slug')}
                 placeholder="e.g. amaron-hi-life-flo-bh42b20l"
-                className="w-full px-3 py-2.5 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs sm:text-sm focus:outline-none focus:border-supreme-blue font-mono"
+                className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs sm:text-sm focus:outline-none focus:border-supreme-copper font-mono"
               />
             </div>
           </div>
 
           {/* Short Description */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
+            <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
               Short Summary
             </label>
             <input
               type="text"
               {...register('shortDescription')}
               placeholder="e.g. Zero-maintenance 35Ah car battery with 55 months warranty."
-              className="w-full px-3 py-2.5 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs sm:text-sm focus:outline-none focus:border-supreme-blue"
+              className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs sm:text-sm focus:outline-none focus:border-supreme-copper"
             />
           </div>
 
           {/* Full Description */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-              Detailed Description <span className="text-supreme-blue">*</span>
+            <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+              Comprehensive Description <span className="text-supreme-copper">*</span>
             </label>
             <textarea
               rows={4}
               {...register('description')}
               placeholder="Provide comprehensive battery specifications, plate technology, warranty notes and fitment details..."
-              className="w-full px-3 py-2.5 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs sm:text-sm focus:outline-none focus:border-supreme-blue"
+              className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs sm:text-sm focus:outline-none focus:border-supreme-copper"
             />
             {errors.description && (
-              <p className="text-rose-400 text-[11px] mt-1">{errors.description.message}</p>
+              <p className="text-red-600 text-[11px] mt-1 font-sans">{errors.description.message}</p>
             )}
           </div>
         </div>
 
         {/* Technical Specs & Pricing Card */}
-        <div className="bg-supreme-charcoal border border-supreme-border rounded-xl p-6 space-y-4">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-supreme-blue border-b border-supreme-border pb-2">
-            2. Specifications & Dimensions
+        <div className="bg-white border border-[#D5CDC0] rounded-sm p-6 sm:p-7 space-y-4 shadow-sm">
+          <h2 className="text-xs font-heading font-bold uppercase tracking-badge text-supreme-copper border-b border-[#EAE4D7] pb-2">
+            2. Technical Electrical Ratings & Pricing
           </h2>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
+              <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
                 Capacity (Ah)
               </label>
               <input
                 type="text"
                 {...register('capacityAh')}
                 placeholder="e.g. 35 Ah"
-                className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
+                className="w-full px-3 py-2 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-                Voltage
+              <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+                Operating Voltage
               </label>
               <input
                 type="text"
                 {...register('voltage')}
                 placeholder="e.g. 12V"
-                className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
+                className="w-full px-3 py-2 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-                Warranty (Mos)
+              <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+                Warranty (Months)
               </label>
               <input
                 type="number"
                 {...register('warrantyMonths')}
                 placeholder="e.g. 48"
-                className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
+                className="w-full px-3 py-2 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-                Optional Price (₹)
+              <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+                Price (₹) <span className="text-[10px] text-supreme-grey font-normal font-sans">(Optional)</span>
               </label>
               <input
                 type="number"
                 step="0.01"
                 {...register('price')}
                 placeholder="e.g. 4200"
-                className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
+                className="w-full px-3 py-2 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper"
               />
             </div>
           </div>
@@ -443,16 +448,16 @@ export const AdminProductForm: React.FC = () => {
           {/* Dynamic Technical Specs (Key-Value) */}
           <div className="pt-2">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-supreme-silver">
-                Detailed Spec Attributes
+              <span className="text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal">
+                Specific Attributes (Key / Value)
               </span>
               <button
                 type="button"
                 onClick={addSpecRow}
-                className="inline-flex items-center gap-1 text-[11px] font-bold text-supreme-blue hover:underline"
+                className="inline-flex items-center gap-1 text-[11px] font-heading font-bold uppercase text-supreme-copper hover:underline"
               >
                 <Plus className="w-3.5 h-3.5" />
-                <span>Add Attribute</span>
+                <span>Add Row</span>
               </button>
             </div>
 
@@ -463,20 +468,20 @@ export const AdminProductForm: React.FC = () => {
                     type="text"
                     value={spec.key}
                     onChange={(e) => updateSpecRow(index, 'key', e.target.value)}
-                    placeholder="Attribute (e.g. polarity)"
-                    className="flex-1 px-3 py-1.5 rounded bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
+                    placeholder="Attribute name (e.g. terminalType)"
+                    className="flex-1 px-3 py-1.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper"
                   />
                   <input
                     type="text"
                     value={spec.value}
                     onChange={(e) => updateSpecRow(index, 'value', e.target.value)}
-                    placeholder="Value (e.g. Left Positive)"
-                    className="flex-1 px-3 py-1.5 rounded bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
+                    placeholder="Value (e.g. Standard Left Positive)"
+                    className="flex-1 px-3 py-1.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper"
                   />
                   <button
                     type="button"
                     onClick={() => removeSpecRow(index)}
-                    className="p-1.5 rounded text-rose-400 hover:bg-rose-500/20"
+                    className="p-1.5 rounded-xs text-red-600 hover:bg-red-50"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -487,9 +492,9 @@ export const AdminProductForm: React.FC = () => {
         </div>
 
         {/* Vehicle Compatibility Card */}
-        <div className="bg-supreme-charcoal border border-supreme-border rounded-xl p-6 space-y-3">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-supreme-blue border-b border-supreme-border pb-2">
-            3. Vehicle Compatibility List
+        <div className="bg-white border border-[#D5CDC0] rounded-sm p-6 sm:p-7 space-y-3 shadow-sm">
+          <h2 className="text-xs font-heading font-bold uppercase tracking-badge text-supreme-copper border-b border-[#EAE4D7] pb-2">
+            3. Vehicle Compatibility Tags
           </h2>
 
           <div className="flex gap-2">
@@ -504,12 +509,12 @@ export const AdminProductForm: React.FC = () => {
                 }
               }}
               placeholder="e.g. Honda Activa 6G, Maruti Swift (Petrol)..."
-              className="flex-1 px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
+              className="flex-1 px-3 py-2 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper"
             />
             <button
               type="button"
               onClick={addVehicleChip}
-              className="px-4 py-2 rounded-lg bg-supreme-surface hover:bg-supreme-border text-white text-xs font-bold uppercase tracking-wider border border-supreme-border"
+              className="px-4 py-2 rounded-xs bg-supreme-charcoal hover:bg-supreme-copper text-supreme-ivory text-xs font-heading font-bold uppercase tracking-wider transition-colors"
             >
               Add Vehicle
             </button>
@@ -519,13 +524,13 @@ export const AdminProductForm: React.FC = () => {
             {compatibilityList.map((veh, i) => (
               <span
                 key={i}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-supreme-surface text-supreme-silver border border-supreme-border text-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xs bg-[#FAF7F0] text-supreme-charcoal border border-[#D5CDC0] text-xs font-heading font-medium"
               >
                 <span>{veh}</span>
                 <button
                   type="button"
                   onClick={() => removeVehicleChip(i)}
-                  className="text-supreme-grey hover:text-rose-400"
+                  className="text-supreme-grey hover:text-red-600"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -535,85 +540,85 @@ export const AdminProductForm: React.FC = () => {
         </div>
 
         {/* Image Upload Card */}
-        <div className="bg-supreme-charcoal border border-supreme-border rounded-xl p-6 space-y-4">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-supreme-blue border-b border-supreme-border pb-2">
-            4. Product Image
+        <div className="bg-white border border-[#D5CDC0] rounded-sm p-6 sm:p-7 space-y-4 shadow-sm">
+          <h2 className="text-xs font-heading font-bold uppercase tracking-badge text-supreme-copper border-b border-[#EAE4D7] pb-2">
+            4. Battery Imagery Reference
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-                Upload New Image (JPG, PNG, WebP)
+              <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+                Upload New Image File (JPG, PNG, WebP)
               </label>
               <input
                 type="file"
                 accept="image/png,image/jpeg,image/webp"
                 onChange={handleFileUpload}
                 disabled={uploadingImage}
-                className="block w-full text-xs text-supreme-silver file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:uppercase file:bg-supreme-blue file:text-white hover:file:bg-supreme-blue-hover file:cursor-pointer"
+                className="block w-full text-xs text-supreme-grey file:mr-4 file:py-2 file:px-4 file:rounded-xs file:border-0 file:text-xs file:font-heading file:font-bold file:uppercase file:bg-supreme-charcoal file:text-supreme-ivory hover:file:bg-supreme-copper file:cursor-pointer transition-colors"
               />
               {uploadingImage && (
-                <p className="text-supreme-blue text-xs mt-1">Uploading image...</p>
+                <p className="text-supreme-copper text-xs mt-1 font-heading uppercase">Uploading photograph...</p>
               )}
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-                Or Image Path / URL
+              <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+                Or Image Path / Remote URL
               </label>
               <input
                 type="text"
                 {...register('imageUrl')}
-                className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue font-mono"
+                className="w-full px-3 py-2 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper font-mono"
               />
             </div>
           </div>
 
           {currentImageUrl && (
-            <div className="p-3 bg-supreme-surface rounded-lg border border-supreme-border inline-flex items-center gap-3">
-              <span className="text-xs text-supreme-grey">Current Image Reference:</span>
-              <span className="text-xs text-white font-mono">{currentImageUrl}</span>
+            <div className="p-3 bg-[#FAF7F0] rounded-xs border border-[#D5CDC0] inline-flex items-center gap-3">
+              <span className="text-xs text-supreme-grey font-heading uppercase">Current Path:</span>
+              <span className="text-xs text-supreme-charcoal font-mono truncate max-w-md">{currentImageUrl}</span>
             </div>
           )}
         </div>
 
         {/* Status Toggles Card */}
-        <div className="bg-supreme-charcoal border border-supreme-border rounded-xl p-6 space-y-4">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-supreme-blue border-b border-supreme-border pb-2">
-            5. Availability & Publishing
+        <div className="bg-white border border-[#D5CDC0] rounded-sm p-6 sm:p-7 space-y-4 shadow-sm">
+          <h2 className="text-xs font-heading font-bold uppercase tracking-badge text-supreme-copper border-b border-[#EAE4D7] pb-2">
+            5. Stock & Presentation Settings
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <label className="flex items-center gap-3 p-3 rounded-lg bg-supreme-surface border border-supreme-border cursor-pointer">
+            <label className="flex items-center gap-3 p-3.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] cursor-pointer hover:border-supreme-copper transition-colors">
               <input
                 type="checkbox"
                 {...register('isAvailable')}
-                className="w-4 h-4 rounded text-supreme-blue focus:ring-0 bg-supreme-dark border-supreme-border"
+                className="w-4 h-4 rounded text-supreme-copper focus:ring-0"
               />
-              <span className="text-xs font-bold uppercase tracking-wider text-white">
-                In Stock / Available
+              <span className="text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal">
+                Available in Workshop Stock
               </span>
             </label>
 
-            <label className="flex items-center gap-3 p-3 rounded-lg bg-supreme-surface border border-supreme-border cursor-pointer">
+            <label className="flex items-center gap-3 p-3.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] cursor-pointer hover:border-supreme-copper transition-colors">
               <input
                 type="checkbox"
                 {...register('isFeatured')}
-                className="w-4 h-4 rounded text-supreme-blue focus:ring-0 bg-supreme-dark border-supreme-border"
+                className="w-4 h-4 rounded text-supreme-copper focus:ring-0"
               />
-              <span className="text-xs font-bold uppercase tracking-wider text-white">
-                Featured on Homepage
+              <span className="text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal">
+                Featured On Homepage
               </span>
             </label>
 
-            <label className="flex items-center gap-3 p-3 rounded-lg bg-supreme-surface border border-supreme-border cursor-pointer">
+            <label className="flex items-center gap-3 p-3.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] cursor-pointer hover:border-supreme-copper transition-colors">
               <input
                 type="checkbox"
                 {...register('isPublished')}
-                className="w-4 h-4 rounded text-supreme-blue focus:ring-0 bg-supreme-dark border-supreme-border"
+                className="w-4 h-4 rounded text-supreme-copper focus:ring-0"
               />
-              <span className="text-xs font-bold uppercase tracking-wider text-white">
-                Published to Public Site
+              <span className="text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal">
+                Published to Catalogue
               </span>
             </label>
           </div>
@@ -623,7 +628,7 @@ export const AdminProductForm: React.FC = () => {
         <div className="flex items-center justify-end gap-3 pt-4">
           <Link
             to="/admin/products"
-            className="px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-supreme-surface hover:bg-supreme-border text-supreme-silver border border-supreme-border transition-colors"
+            className="px-5 py-2.5 rounded-xs text-xs font-heading font-bold uppercase tracking-wider bg-white hover:bg-[#FAF7F0] text-supreme-charcoal border border-[#D5CDC0] transition-colors shadow-sm"
           >
             Cancel
           </Link>
@@ -631,10 +636,10 @@ export const AdminProductForm: React.FC = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-supreme-blue hover:bg-supreme-blue-hover text-white transition-all shadow-glow-blue-sm disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xs text-xs font-heading font-bold uppercase tracking-wider bg-supreme-copper hover:bg-supreme-copper-hover text-supreme-ivory transition-colors shadow-copper disabled:opacity-50"
           >
             <Save className="w-4 h-4" />
-            <span>{isSubmitting ? 'Saving Product...' : isEdit ? 'Update Battery' : 'Create Battery'}</span>
+            <span>{isSubmitting ? 'Saving...' : isEdit ? 'Update Battery Record' : 'Save New Battery'}</span>
           </button>
         </div>
       </form>

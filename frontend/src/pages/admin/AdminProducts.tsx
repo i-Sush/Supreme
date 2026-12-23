@@ -111,19 +111,22 @@ export const AdminProducts: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D5CDC0] pb-6">
         <div>
-          <h1 className="text-3xl font-heading font-extrabold uppercase text-white">
-            Product Management
+          <span className="text-xs font-heading font-bold uppercase tracking-badge text-supreme-copper block">
+            Inventory & Models
+          </span>
+          <h1 className="text-3xl font-heading font-extrabold uppercase text-supreme-charcoal tracking-tight">
+            Battery Product Management
           </h1>
-          <p className="text-xs text-supreme-grey mt-0.5">
-            Manage battery catalogue, specifications, vehicle compatibility & stock status
+          <p className="text-xs text-supreme-grey mt-0.5 font-sans">
+            Manage authorized battery specifications, vehicle compatibility, and stock statuses.
           </p>
         </div>
 
         <Link
           to="/admin/products/create"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-supreme-blue hover:bg-supreme-blue-hover text-white transition-all shadow-glow-blue-sm"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xs text-xs font-heading font-bold uppercase tracking-wider bg-supreme-copper hover:bg-supreme-copper-hover text-supreme-ivory transition-colors shadow-copper"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Battery</span>
@@ -131,21 +134,21 @@ export const AdminProducts: React.FC = () => {
       </div>
 
       {actionError && (
-        <div className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-center gap-2">
+        <div className="p-3.5 rounded-xs bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 flex-shrink-0" />
           <span>{actionError}</span>
         </div>
       )}
 
       {/* Filter and Search Bar */}
-      <div className="bg-supreme-charcoal border border-supreme-border rounded-xl p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+      <div className="bg-white border border-[#D5CDC0] rounded-sm p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center shadow-sm">
         <form onSubmit={handleSearchSubmit} className="md:col-span-6 relative">
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by battery name or slug..."
-            className="w-full pl-9 pr-4 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs placeholder-supreme-grey focus:outline-none focus:border-supreme-blue"
+            className="w-full pl-9 pr-4 py-2 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs placeholder:text-supreme-grey focus:outline-none focus:border-supreme-copper"
           />
           <Search className="w-4 h-4 text-supreme-grey absolute left-3 top-2.5" />
         </form>
@@ -154,7 +157,8 @@ export const AdminProducts: React.FC = () => {
           <select
             value={brandId}
             onChange={(e) => setBrandId(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
+            aria-label="Filter by Brand"
+            className="w-full px-3 py-2 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper"
           >
             <option value="">All Brands</option>
             {brands.map((b) => (
@@ -169,7 +173,8 @@ export const AdminProducts: React.FC = () => {
           <select
             value={categoryId}
             onChange={(e) => setCategoryId(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
+            aria-label="Filter by Category"
+            className="w-full px-3 py-2 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper"
           >
             <option value="">All Categories</option>
             {categories.map((c) => (
@@ -182,55 +187,54 @@ export const AdminProducts: React.FC = () => {
       </div>
 
       {/* Products Table */}
-      <div className="bg-supreme-charcoal border border-supreme-border rounded-xl overflow-hidden shadow-automotive">
+      <div className="bg-white border border-[#D5CDC0] rounded-sm overflow-hidden shadow-sm">
         {loading ? (
-          <div className="text-center py-20 text-supreme-silver text-xs uppercase tracking-wider">
+          <div className="text-center py-20 text-supreme-grey text-xs font-heading uppercase tracking-wider">
             Loading products...
           </div>
         ) : products.length === 0 ? (
-          <div className="text-center py-16 text-supreme-grey text-xs">
+          <div className="text-center py-16 text-supreme-grey text-xs font-sans">
             No products match the filter criteria.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-supreme-surface text-supreme-grey uppercase font-mono tracking-wider border-b border-supreme-border">
+              <thead className="bg-[#FAF7F0] text-supreme-grey uppercase font-heading tracking-wider border-b border-[#D5CDC0]">
                 <tr>
                   <th className="py-3 px-4">Battery Name</th>
                   <th className="py-3 px-4">Brand</th>
                   <th className="py-3 px-4">Category</th>
                   <th className="py-3 px-4">Capacity / Voltage</th>
-                  <th className="py-3 px-4">Availability</th>
-                  <th className="py-3 px-4">Published</th>
+                  <th className="py-3 px-4">Stock Status</th>
+                  <th className="py-3 px-4">Website Live</th>
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-supreme-border/60">
+              <tbody className="divide-y divide-[#EAE4D7]">
                 {products.map((p) => (
-                  <tr key={p.id} className="hover:bg-supreme-surface/50 transition-colors">
+                  <tr key={p.id} className="hover:bg-[#FAF7F0]/80 transition-colors">
                     <td className="py-3.5 px-4">
                       <div>
-                        <span className="font-bold text-white block">{p.name}</span>
-                        <span className="text-[10px] text-supreme-muted font-mono">{p.slug}</span>
+                        <span className="font-heading font-bold text-sm text-supreme-charcoal block">{p.name}</span>
+                        <span className="text-[10px] text-supreme-grey font-mono">{p.slug}</span>
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 font-semibold text-supreme-blue">
+                    <td className="py-3.5 px-4 font-heading font-bold uppercase text-supreme-copper">
                       {p.brand?.name}
                     </td>
-                    <td className="py-3.5 px-4 text-supreme-silver">
+                    <td className="py-3.5 px-4 text-supreme-charcoal font-sans">
                       {p.category?.name}
                     </td>
-                    <td className="py-3.5 px-4 text-supreme-silver">
+                    <td className="py-3.5 px-4 text-supreme-grey font-mono">
                       {p.capacityAh || '-'} &bull; {p.voltage || '12V'}
                     </td>
                     <td className="py-3.5 px-4">
                       <button
                         onClick={() => handleToggleStock(p)}
-                        className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase transition-colors ${
-                          p.isAvailable
-                            ? 'bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25'
-                            : 'bg-amber-500/15 text-amber-400 hover:bg-amber-500/25'
-                        }`}
+                        className={`px-2 py-0.5 rounded-xs text-[10px] font-heading font-bold uppercase transition-colors ${p.isAvailable
+                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-300'
+                            : 'bg-amber-50 text-amber-700 border border-amber-300'
+                          }`}
                       >
                         {p.isAvailable ? 'In Stock' : 'Out of Stock'}
                       </button>
@@ -238,36 +242,35 @@ export const AdminProducts: React.FC = () => {
                     <td className="py-3.5 px-4">
                       <button
                         onClick={() => handleTogglePublish(p)}
-                        className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase transition-colors ${
-                          p.isPublished
-                            ? 'bg-supreme-blue/15 text-supreme-blue hover:bg-supreme-blue/25'
-                            : 'bg-supreme-muted/20 text-supreme-muted hover:bg-supreme-muted/30'
-                        }`}
+                        className={`px-2 py-0.5 rounded-xs text-[10px] font-heading font-bold uppercase transition-colors ${p.isPublished
+                            ? 'bg-supreme-green/20 text-supreme-green border border-supreme-green/40'
+                            : 'bg-gray-100 text-gray-500 border border-gray-200'
+                          }`}
                       >
                         {p.isPublished ? 'Live' : 'Draft'}
                       </button>
                     </td>
                     <td className="py-3.5 px-4 text-right">
-                      <div className="flex items-center justify-end gap-2">
+                      <div className="flex items-center justify-end gap-1.5">
                         <Link
                           to={`/batteries/${p.slug}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-1.5 rounded hover:bg-supreme-surface text-supreme-grey hover:text-white"
+                          className="p-1.5 rounded-xs hover:bg-[#EAE4D7] text-supreme-grey hover:text-supreme-charcoal"
                           title="View on Public Site"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                         </Link>
                         <Link
                           to={`/admin/products/edit/${p.id}`}
-                          className="p-1.5 rounded hover:bg-supreme-surface text-supreme-blue"
+                          className="p-1.5 rounded-xs hover:bg-[#EAE4D7] text-supreme-copper"
                           title="Edit Battery"
                         >
                           <Edit className="w-3.5 h-3.5" />
                         </Link>
                         <button
                           onClick={() => handleDelete(p.id, p.name)}
-                          className="p-1.5 rounded hover:bg-rose-500/20 text-rose-400"
+                          className="p-1.5 rounded-xs hover:bg-red-50 text-red-600"
                           title="Delete Battery"
                         >
                           <Trash2 className="w-3.5 h-3.5" />

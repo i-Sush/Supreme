@@ -2,7 +2,7 @@ import React from 'react';
 import { Outlet } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
-import { MessageSquare, Phone } from 'lucide-react';
+import { MessageSquare } from 'lucide-react';
 import { useSettings } from '../../context/SettingsContext';
 
 export const PublicLayout: React.FC = () => {
@@ -16,26 +16,26 @@ export const PublicLayout: React.FC = () => {
   const whatsappCleanNumber = (settings.whatsapp_number || '').replace(/[^0-9]/g, '');
 
   return (
-    <div className="min-h-screen flex flex-col bg-supreme-dark text-white selection:bg-supreme-blue selection:text-white">
+    <div className="min-h-screen flex flex-col bg-mist-canvas text-supreme-ink selection:bg-supreme-crimson selection:text-supreme-white">
       <Navbar />
 
-      <main className="flex-grow pt-20">
+      <main className="flex-grow">
         <Outlet />
       </main>
 
       <Footer />
 
-      {/* Floating Action Button for WhatsApp (only when active and configured) */}
+      {/* Floating Action Pill for WhatsApp (only active when real number is configured) */}
       {isWhatsappActive && (
         <a
           href={`https://wa.me/${whatsappCleanNumber}?text=Hello%20Supreme%20Batteries,%20I%20have%20an%20enquiry.`}
           target="_blank"
           rel="noopener noreferrer"
-          className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#25D366] text-black font-bold shadow-[0_4px_20px_rgba(37,211,102,0.4)] hover:scale-105 transition-transform"
+          className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-5 py-3 rounded-full bg-supreme-crimson hover:bg-supreme-crimson-hover border border-supreme-white/25 text-supreme-white font-sans font-semibold uppercase tracking-wider text-xs shadow-crimson-glow transition-all hover:scale-[1.03]"
           aria-label="Contact Supreme Batteries on WhatsApp"
         >
-          <MessageSquare className="w-5 h-5 fill-current" />
-          <span className="text-xs uppercase tracking-wider hidden sm:inline">WhatsApp Us</span>
+          <MessageSquare className="w-4 h-4 fill-current" />
+          <span className="hidden sm:inline">WhatsApp Enquiry</span>
         </a>
       )}
     </div>

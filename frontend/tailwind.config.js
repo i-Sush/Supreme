@@ -8,22 +8,37 @@ export default {
     extend: {
       colors: {
         supreme: {
-          dark: '#090B0D',       // Dark black
-          charcoal: '#111315',   // Deep charcoal
-          surface: '#16191D',    // Card surface
-          card: '#1B1F24',       // Elevated surface
-          border: '#282F38',     // High-definition subtle border
-          blue: '#168BFF',       // Electric blue accent
-          'blue-hover': '#0072E5', // Deep electric blue
-          'blue-muted': 'rgba(22, 139, 255, 0.15)',
-          silver: '#BFC5CC',     // Metallic silver
-          grey: '#9299A2',       // Secondary grey
-          muted: '#626A74',
+          // Public misty silver canvas
+          mist: '#C4C2C2',
+          'mist-light': '#D0CECE',
+          'mist-soft': '#DCDADA',
+
+          // Dark sections, charcoal ink & surfaces
+          ink: '#1E1C1C',
+          obsidian: '#2A2A2A',
+          'obsidian-soft': '#353333',
+          'obsidian-border': '#423F3F',
+
+          // Red brand accents & primary actions
+          crimson: '#E10600',
+          'crimson-hover': '#BF0500',
+          'deep-red': '#7A0808',
+          'coral-red': '#FF6B63',
+
+          // Typography neutrals & translucent card tokens
+          silver: '#D0CECE',
+          slate: '#4A4747',
+          muted: '#8E8A8A',
+          white: '#FFFFFF',
+          glass: 'rgba(255, 255, 255, 0.56)',
+          'glass-strong': 'rgba(255, 255, 255, 0.78)',
+          'glass-border': 'rgba(255, 255, 255, 0.68)',
+          'dark-glass': 'rgba(30, 28, 28, 0.80)',
         },
       },
       fontFamily: {
         sans: [
-          'Inter',
+          'Jost',
           '-apple-system',
           'BlinkMacSystemFont',
           '"Segoe UI"',
@@ -31,18 +46,44 @@ export default {
           'sans-serif',
         ],
         heading: [
-          'Rajdhani',
-          'Inter',
+          '"Gilda Display"',
+          'Georgia',
+          'serif',
+        ],
+        mono: [
+          'Jost',
+          '-apple-system',
           'sans-serif',
         ],
       },
       boxShadow: {
-        'glow-blue': '0 0 25px -5px rgba(22, 139, 255, 0.3)',
-        'glow-blue-sm': '0 0 15px -3px rgba(22, 139, 255, 0.25)',
-        'automotive': '0 10px 30px -10px rgba(0, 0, 0, 0.7)',
+        'crimson-glow': '0 10px 30px -6px rgba(225, 6, 0, 0.45)',
+        'crimson-soft': '0 4px 18px -2px rgba(225, 6, 0, 0.28)',
+        'glass': '0 18px 42px -18px rgba(30, 28, 28, 0.22)',
+        'dark-panel': '0 24px 50px -15px rgba(18, 16, 16, 0.55)',
+      },
+      letterSpacing: {
+        'editorial': '0.06em',
+        'badge': '0.18em',
+      },
+      keyframes: {
+        'ripple-slow': {
+          '0%, 100%': { transform: 'scale(1)', opacity: '0.45' },
+          '50%': { transform: 'scale(1.06)', opacity: '0.72' },
+        },
+        'ripple-drift': {
+          '0%, 100%': { transform: 'translateX(-1.5%) scaleY(1)', opacity: '0.45' },
+          '50%': { transform: 'translateX(1.5%) scaleY(1.08)', opacity: '0.78' },
+        },
+        'pulse-gentle': {
+          '0%, 100%': { opacity: '0.65' },
+          '50%': { opacity: '1' },
+        },
       },
       animation: {
-        'pulse-subtle': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'ripple-slow': 'ripple-slow 7s ease-in-out infinite',
+        'ripple-drift': 'ripple-drift 9s ease-in-out infinite',
+        'pulse-gentle': 'pulse-gentle 5s ease-in-out infinite',
       },
     },
   },

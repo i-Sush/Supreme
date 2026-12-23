@@ -84,6 +84,7 @@ export interface GalleryImage {
   id: string;
   title: string;
   description?: string | null;
+  caption?: string | null;
   imageUrl: string;
   category?: string | null;
   isPublished: boolean;

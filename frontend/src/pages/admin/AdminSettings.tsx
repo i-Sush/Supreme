@@ -117,7 +117,7 @@ export const AdminSettings: React.FC = () => {
     try {
       const res = await api.put('/admin/settings', payload);
       if (res.data.success) {
-        setSuccessMessage('Business settings updated successfully and applied across website.');
+        setSuccessMessage('Business configuration successfully saved and applied across the public website.');
         refetchSettings();
       }
     } catch (err: any) {
@@ -129,7 +129,7 @@ export const AdminSettings: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="text-center py-20 text-supreme-silver text-xs uppercase tracking-wider">
+      <div className="text-center py-20 text-supreme-grey text-xs font-heading uppercase tracking-wider">
         Loading business configuration...
       </div>
     );
@@ -137,52 +137,55 @@ export const AdminSettings: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto pb-16">
-      <div>
-        <h1 className="text-3xl font-heading font-extrabold uppercase text-white">
-          Business Settings
+      <div className="border-b border-[#D5CDC0] pb-6">
+        <span className="text-xs font-heading font-bold uppercase tracking-badge text-supreme-copper block">
+          Workshop Master Parameters
+        </span>
+        <h1 className="text-3xl font-heading font-extrabold uppercase text-supreme-charcoal tracking-tight">
+          Business Settings & Configuration
         </h1>
-        <p className="text-xs text-supreme-grey mt-0.5">
-          Configure workshop address, WhatsApp connectivity, phone numbers, and website hero copy
+        <p className="text-xs text-supreme-grey mt-0.5 font-sans">
+          Configure workshop address, WhatsApp activation, operating hours, phone numbers, and website copy.
         </p>
       </div>
 
       {successMessage && (
-        <div className="p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-2">
+        <div className="p-3.5 rounded-xs bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
           <span>{successMessage}</span>
         </div>
       )}
 
       {errorMessage && (
-        <div className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-center gap-2">
+        <div className="p-3.5 rounded-xs bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 flex-shrink-0" />
           <span>{errorMessage}</span>
         </div>
       )}
 
-      {/* Compliance / Zero Fake Data Notice */}
-      <div className="p-4 rounded-xl bg-supreme-surface border border-supreme-blue/30 flex items-start gap-3 text-xs text-supreme-silver">
-        <ShieldAlert className="w-5 h-5 text-supreme-blue flex-shrink-0 mt-0.5" />
+      {/* Compliance Notice */}
+      <div className="p-4 rounded-sm bg-supreme-green/10 border border-supreme-green text-xs text-supreme-charcoal flex items-start gap-3">
+        <ShieldAlert className="w-5 h-5 text-supreme-green flex-shrink-0 mt-0.5" />
         <div>
-          <strong className="text-white block font-semibold mb-0.5">
-            Strict Business Accuracy Policy
+          <strong className="text-supreme-charcoal block font-heading uppercase tracking-wider font-bold mb-0.5">
+            Strict Business Accuracy Protocol
           </strong>
-          <span>
-            WhatsApp buttons and phone call actions remain safely inactive on the public website until real phone numbers are entered below. No fabricated phone numbers or fake email addresses are used.
+          <span className="text-[#55544E] font-sans">
+            WhatsApp buttons and phone call actions remain safely inactive on the public website until real phone numbers are entered below. No fabricated phone numbers or dummy emails are exposed to users.
           </span>
         </div>
       </div>
 
       <form onSubmit={handleSave} className="space-y-6">
         {/* 1. General Identity */}
-        <div className="bg-supreme-charcoal border border-supreme-border rounded-xl p-6 space-y-4">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-supreme-blue border-b border-supreme-border pb-2">
+        <div className="bg-white border border-[#D5CDC0] rounded-sm p-6 sm:p-7 space-y-4 shadow-sm">
+          <h2 className="text-xs font-heading font-bold uppercase tracking-badge text-supreme-copper border-b border-[#EAE4D7] pb-2">
             1. Business Identity
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
+              <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
                 Business Name
               </label>
               <input
@@ -190,267 +193,257 @@ export const AdminSettings: React.FC = () => {
                 value={businessName}
                 onChange={(e) => setBusinessName(e.target.value)}
                 required
-                className="w-full px-3 py-2.5 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs sm:text-sm focus:outline-none focus:border-supreme-blue"
+                className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs sm:text-sm focus:outline-none focus:border-supreme-copper"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-                Tagline
+              <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+                Brand Tagline
               </label>
               <input
                 type="text"
                 value={tagline}
                 onChange={(e) => setTagline(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs sm:text-sm focus:outline-none focus:border-supreme-blue"
+                className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs sm:text-sm focus:outline-none focus:border-supreme-copper"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-              General Overview
+            <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+              General Workshop Synopsis
             </label>
             <textarea
               rows={2}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs sm:text-sm focus:outline-none focus:border-supreme-blue"
+              className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs sm:text-sm focus:outline-none focus:border-supreme-copper font-sans"
             />
           </div>
         </div>
 
         {/* 2. Contact & WhatsApp Configuration */}
-        <div className="bg-supreme-charcoal border border-supreme-border rounded-xl p-6 space-y-4">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-supreme-blue border-b border-supreme-border pb-2">
-            2. Contact & WhatsApp Setup
+        <div className="bg-white border border-[#D5CDC0] rounded-sm p-6 sm:p-7 space-y-4 shadow-sm">
+          <h2 className="text-xs font-heading font-bold uppercase tracking-badge text-supreme-copper border-b border-[#EAE4D7] pb-2">
+            2. Contact & WhatsApp Dispatch
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-                WhatsApp Business Number
+              <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+                WhatsApp Business Number (with country code)
               </label>
               <input
                 type="tel"
                 value={whatsappNumber}
                 onChange={(e) => setWhatsappNumber(e.target.value)}
                 placeholder="e.g. +91 98XXXXXXXX"
-                className="w-full px-3 py-2.5 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs sm:text-sm focus:outline-none focus:border-supreme-blue font-mono"
+                className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs sm:text-sm focus:outline-none focus:border-supreme-copper font-mono"
               />
-              <p className="text-[11px] text-supreme-grey mt-1">
-                Enter valid country code and mobile number (e.g. 919876543210).
-              </p>
             </div>
 
-            <div className="flex flex-col justify-end">
-              <label className="flex items-center gap-3 p-3 rounded-lg bg-supreme-surface border border-supreme-border cursor-pointer">
+            <div className="flex items-center pt-6">
+              <label className="flex items-center gap-3 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={isWhatsappEnabled}
                   onChange={(e) => setIsWhatsappEnabled(e.target.checked)}
-                  className="w-4 h-4 rounded text-supreme-blue bg-supreme-dark border-supreme-border"
+                  className="w-4 h-4 rounded text-supreme-copper focus:ring-0"
                 />
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-white block">
-                    Enable WhatsApp Buttons
-                  </span>
-                  <span className="text-[10px] text-supreme-grey">
-                    Activates WhatsApp CTA buttons across navigation and products
-                  </span>
-                </div>
+                <span className="text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal">
+                  Enable WhatsApp Floating Buttons & Quick Actions
+                </span>
               </label>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-                Primary Phone Number
+              <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+                Primary Telephone
               </label>
               <input
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="Leave blank if not yet configured"
-                className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue font-mono"
+                placeholder="e.g. +91 98XXXXXXXX"
+                className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs sm:text-sm focus:outline-none focus:border-supreme-copper font-mono"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-                Official Email
+              <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+                Official Email Address
               </label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="e.g. contact@supremebatteries.in"
-                className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
+                placeholder="e.g. contact@supremebatteries.com"
+                className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs sm:text-sm focus:outline-none focus:border-supreme-copper"
               />
             </div>
           </div>
         </div>
 
-        {/* 3. Location & Timings */}
-        <div className="bg-supreme-charcoal border border-supreme-border rounded-xl p-6 space-y-4">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-supreme-blue border-b border-supreme-border pb-2">
-            3. Workshop Location & Timings
+        {/* 3. Physical Address & Location */}
+        <div className="bg-white border border-[#D5CDC0] rounded-sm p-6 sm:p-7 space-y-4 shadow-sm">
+          <h2 className="text-xs font-heading font-bold uppercase tracking-badge text-supreme-copper border-b border-[#EAE4D7] pb-2">
+            3. Workshop Location & Google Maps
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-                City
+              <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+                City / Town
               </label>
               <input
                 type="text"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
+                className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
+              <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
                 District
               </label>
               <input
                 type="text"
                 value={district}
                 onChange={(e) => setDistrict(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
+                className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
+              <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
                 State
               </label>
               <input
                 type="text"
                 value={state}
                 onChange={(e) => setState(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
+                className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-              Display Address
+            <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+              Full Physical Address
             </label>
             <input
               type="text"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
+              className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper"
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-                Weekday Hours
-              </label>
-              <input
-                type="text"
-                value={openingHoursWeekdays}
-                onChange={(e) => setOpeningHoursWeekdays(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-                Sunday / Weekend Hours
-              </label>
-              <input
-                type="text"
-                value={openingHoursSunday}
-                onChange={(e) => setOpeningHoursSunday(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
-              />
-            </div>
-          </div>
-
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-              Google Maps Search / Direct Link
+            <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+              Google Maps Location Link
             </label>
             <input
               type="url"
               value={googleMapsUrl}
               onChange={(e) => setGoogleMapsUrl(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue font-mono"
+              className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper font-mono"
             />
           </div>
         </div>
 
-        {/* 4. Hero Section & About Heritage Content */}
-        <div className="bg-supreme-charcoal border border-supreme-border rounded-xl p-6 space-y-4">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-supreme-blue border-b border-supreme-border pb-2">
-            4. Homepage Hero & Heritage Copy
+        {/* 4. Operating Hours */}
+        <div className="bg-white border border-[#D5CDC0] rounded-sm p-6 sm:p-7 space-y-4 shadow-sm">
+          <h2 className="text-xs font-heading font-bold uppercase tracking-badge text-supreme-copper border-b border-[#EAE4D7] pb-2">
+            4. Workshop Operating Hours
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+                Weekdays (Monday – Saturday)
+              </label>
+              <input
+                type="text"
+                value={openingHoursWeekdays}
+                onChange={(e) => setOpeningHoursWeekdays(e.target.value)}
+                placeholder="e.g. Mon - Sat: 9:00 AM - 8:30 PM"
+                className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+                Sunday / Emergency Service
+              </label>
+              <input
+                type="text"
+                value={openingHoursSunday}
+                onChange={(e) => setOpeningHoursSunday(e.target.value)}
+                placeholder="e.g. Sunday: Emergency / On Request"
+                className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* 5. Editorial & Heritage Story Copy */}
+        <div className="bg-white border border-[#D5CDC0] rounded-sm p-6 sm:p-7 space-y-4 shadow-sm">
+          <h2 className="text-xs font-heading font-bold uppercase tracking-badge text-supreme-copper border-b border-[#EAE4D7] pb-2">
+            5. Editorial & Heritage Copy
           </h2>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-              Hero Headline
+            <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+              Hero Section Display Headline
             </label>
             <input
               type="text"
               value={heroHeadline}
               onChange={(e) => setHeroHeadline(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs sm:text-sm focus:outline-none focus:border-supreme-blue font-heading font-bold"
+              className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper font-heading uppercase"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-              Hero Supporting Text
+            <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+              Hero Section Subheading
             </label>
             <textarea
               rows={2}
               value={heroSubheading}
               onChange={(e) => setHeroSubheading(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
+              className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper font-sans"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-              Business Background (10+ Years in Kagal)
-            </label>
-            <textarea
-              rows={3}
-              value={aboutHistory}
-              onChange={(e) => setAboutHistory(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1.5">
-              Father's Experience Description (Working Since Age 17)
+            <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1.5">
+              Father's Legacy & Workshop History Details
             </label>
             <textarea
               rows={3}
               value={aboutFatherExperience}
               onChange={(e) => setAboutFatherExperience(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
+              placeholder="Background notes on founder's father working in electrical craft from age 17..."
+              className="w-full px-3 py-2.5 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper font-sans"
             />
           </div>
         </div>
 
-        {/* Submit */}
+        {/* Save Button */}
         <div className="flex justify-end pt-4">
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 px-8 py-3 rounded-lg text-xs font-bold uppercase tracking-wider bg-supreme-blue hover:bg-supreme-blue-hover text-white transition-all shadow-glow-blue-sm disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-8 py-3 rounded-xs text-xs font-heading font-bold uppercase tracking-wider bg-supreme-copper hover:bg-supreme-copper-hover text-supreme-ivory transition-colors shadow-copper disabled:opacity-50"
           >
             <Save className="w-4 h-4" />
-            <span>{saving ? 'Updating Settings...' : 'Save All Settings'}</span>
+            <span>{saving ? 'Applying Settings...' : 'Save Configuration'}</span>
           </button>
         </div>
       </form>

@@ -100,106 +100,119 @@ export const AdminTestimonials: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D5CDC0] pb-6">
         <div>
-          <h1 className="text-3xl font-heading font-extrabold uppercase text-white">
+          <span className="text-xs font-heading font-bold uppercase tracking-badge text-supreme-copper block">
+            Reputation & Feedback
+          </span>
+          <h1 className="text-3xl font-heading font-extrabold uppercase text-supreme-charcoal tracking-tight">
             Customer Testimonials
           </h1>
-          <p className="text-xs text-supreme-grey mt-0.5">
-            Record and display authentic customer feedback received for repairs and battery fitments
+          <p className="text-xs text-supreme-grey mt-0.5 font-sans">
+            Manage real customer feedback from local drivers, farmers, and commercial transport operators.
           </p>
         </div>
 
         <button
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-supreme-blue hover:bg-supreme-blue-hover text-white transition-all shadow-glow-blue-sm"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xs text-xs font-heading font-bold uppercase tracking-wider bg-supreme-copper hover:bg-supreme-copper-hover text-supreme-ivory transition-colors shadow-copper"
         >
           <Plus className="w-4 h-4" />
-          <span>Add Real Review</span>
+          <span>Add Testimonial</span>
         </button>
       </div>
 
       {errorMessage && (
-        <div className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-center gap-2">
+        <div className="p-3.5 rounded-xs bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 flex-shrink-0" />
           <span>{errorMessage}</span>
         </div>
       )}
 
-      {/* Testimonials List */}
-      <div className="bg-supreme-charcoal border border-supreme-border rounded-xl overflow-hidden shadow-automotive">
+      {/* Testimonials Table */}
+      <div className="bg-white border border-[#D5CDC0] rounded-sm overflow-hidden shadow-sm">
         {loading ? (
-          <div className="text-center py-20 text-supreme-silver text-xs uppercase tracking-wider">
+          <div className="text-center py-20 text-supreme-grey text-xs font-heading uppercase tracking-wider">
             Loading testimonials...
           </div>
         ) : testimonials.length === 0 ? (
-          <div className="text-center py-16 text-supreme-grey text-xs p-6">
-            <MessageSquareQuote className="w-10 h-10 text-supreme-muted mx-auto mb-2" />
-            <p className="font-semibold text-white">No Testimonials Stored Yet</p>
-            <p className="text-supreme-muted text-[11px] mt-1 max-w-sm mx-auto">
-              Per strict compliance rules, no fake customer reviews are auto-seeded. Add verified feedback from genuine customers above.
-            </p>
+          <div className="text-center py-16 text-supreme-grey text-xs font-sans">
+            No testimonials recorded yet.
           </div>
         ) : (
-          <div className="divide-y divide-supreme-border/60">
-            {testimonials.map((t) => (
-              <div
-                key={t.id}
-                className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-supreme-surface/40 transition-colors"
-              >
-                <div className="space-y-1.5 max-w-2xl">
-                  <div className="flex items-center gap-3">
-                    <span className="font-bold text-white text-sm">{t.customerName}</span>
-                    {t.customerDesignation && (
-                      <span className="text-xs text-supreme-grey">({t.customerDesignation})</span>
-                    )}
-                    <div className="flex items-center gap-0.5 text-amber-400">
-                      {Array.from({ length: t.rating }).map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-current" />
-                      ))}
-                    </div>
-                  </div>
-
-                  {t.vehicleOrBatteryModel && (
-                    <span className="text-[11px] text-supreme-blue font-semibold block">
-                      Vehicle / Battery: {t.vehicleOrBatteryModel}
-                    </span>
-                  )}
-
-                  <p className="text-xs text-supreme-silver leading-relaxed italic">
-                    "{t.content}"
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-3 flex-shrink-0">
-                  <span
-                    className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
-                      t.isPublished
-                        ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                        : 'bg-supreme-muted/20 text-supreme-muted'
-                    }`}
-                  >
-                    {t.isPublished ? 'Published' : 'Draft'}
-                  </span>
-
-                  <button
-                    onClick={() => openEditModal(t)}
-                    className="p-1.5 rounded hover:bg-supreme-surface text-supreme-blue"
-                    title="Edit Review"
-                  >
-                    <Edit className="w-3.5 h-3.5" />
-                  </button>
-
-                  <button
-                    onClick={() => handleDelete(t.id, t.customerName)}
-                    className="p-1.5 rounded hover:bg-rose-500/20 text-rose-400"
-                    title="Delete Review"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            ))}
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-[#FAF7F0] text-supreme-grey uppercase font-heading tracking-wider border-b border-[#D5CDC0]">
+                <tr>
+                  <th className="py-3 px-4">Customer</th>
+                  <th className="py-3 px-4">Vehicle / Application</th>
+                  <th className="py-3 px-4">Rating</th>
+                  <th className="py-3 px-4">Feedback Content</th>
+                  <th className="py-3 px-4">Status</th>
+                  <th className="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#EAE4D7]">
+                {testimonials.map((t) => (
+                  <tr key={t.id} className="hover:bg-[#FAF7F0]/80 transition-colors">
+                    <td className="py-3.5 px-4">
+                      <div>
+                        <span className="font-heading font-bold text-sm text-supreme-charcoal block">
+                          {t.customerName}
+                        </span>
+                        {t.customerDesignation && (
+                          <span className="text-[10px] text-supreme-grey font-sans">
+                            {t.customerDesignation}
+                          </span>
+                        )}
+                      </div>
+                    </td>
+                    <td className="py-3.5 px-4 font-mono text-supreme-grey">
+                      {t.vehicleOrBatteryModel || 'Vehicle Owner'}
+                    </td>
+                    <td className="py-3.5 px-4">
+                      <div className="flex items-center text-amber-500">
+                        {Array.from({ length: t.rating }).map((_, i) => (
+                          <Star key={i} className="w-3.5 h-3.5 fill-amber-500" />
+                        ))}
+                      </div>
+                    </td>
+                    <td className="py-3.5 px-4 text-supreme-charcoal font-sans max-w-[280px] line-clamp-2">
+                      "{t.content}"
+                    </td>
+                    <td className="py-3.5 px-4">
+                      <span
+                        className={`px-2 py-0.5 rounded-xs text-[10px] font-heading font-bold uppercase ${
+                          t.isPublished
+                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-300'
+                            : 'bg-gray-100 text-gray-500 border border-gray-200'
+                        }`}
+                      >
+                        {t.isPublished ? 'Live' : 'Draft'}
+                      </span>
+                    </td>
+                    <td className="py-3.5 px-4 text-right">
+                      <div className="flex items-center justify-end gap-1.5">
+                        <button
+                          onClick={() => openEditModal(t)}
+                          className="p-1.5 rounded-xs hover:bg-[#EAE4D7] text-supreme-copper"
+                          title="Edit Testimonial"
+                        >
+                          <Edit className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          onClick={() => handleDelete(t.id, t.customerName)}
+                          className="p-1.5 rounded-xs hover:bg-red-50 text-red-600"
+                          title="Delete Testimonial"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         )}
       </div>
@@ -207,114 +220,114 @@ export const AdminTestimonials: React.FC = () => {
       {/* Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-supreme-charcoal border border-supreme-border rounded-xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative">
-            <div className="flex items-center justify-between border-b border-supreme-border pb-3">
-              <h3 className="font-heading font-bold text-lg uppercase tracking-wider text-white">
-                {editingTestimonial ? 'Edit Testimonial' : 'Record Customer Testimonial'}
+          <div className="bg-white border border-[#D5CDC0] rounded-sm max-w-lg w-full p-6 space-y-4 shadow-2xl relative text-supreme-charcoal">
+            <div className="flex items-center justify-between border-b border-[#EAE4D7] pb-3">
+              <h3 className="font-heading font-bold text-lg uppercase tracking-wider text-supreme-charcoal">
+                {editingTestimonial ? 'Edit Review' : 'Add Customer Review'}
               </h3>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="text-supreme-grey hover:text-white"
+                className="text-supreme-grey hover:text-supreme-charcoal"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1">
-                    Customer Name <span className="text-supreme-blue">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    value={customerName}
-                    onChange={(e) => setCustomerName(e.target.value)}
-                    placeholder="e.g. Anand Kulkarni"
-                    required
-                    className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1">
-                    Location / Designation
-                  </label>
-                  <input
-                    type="text"
-                    value={customerDesignation}
-                    onChange={(e) => setCustomerDesignation(e.target.value)}
-                    placeholder="e.g. Kagal, Kolhapur"
-                    className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1">
-                    Vehicle / Battery Model
-                  </label>
-                  <input
-                    type="text"
-                    value={vehicleOrBatteryModel}
-                    onChange={(e) => setVehicleOrBatteryModel(e.target.value)}
-                    placeholder="e.g. Amaron Hi-Life Flo / Swift"
-                    className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1">
-                    Rating (1-5 Stars)
-                  </label>
-                  <select
-                    value={rating}
-                    onChange={(e) => setRating(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
-                  >
-                    <option value="5">⭐⭐⭐⭐⭐ (5 Stars)</option>
-                    <option value="4">⭐⭐⭐⭐ (4 Stars)</option>
-                    <option value="3">⭐⭐⭐ (3 Stars)</option>
-                  </select>
-                </div>
+              <div>
+                <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1">
+                  Customer Name <span className="text-supreme-copper">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={customerName}
+                  onChange={(e) => setCustomerName(e.target.value)}
+                  placeholder="e.g. Balasaheb Patil"
+                  className="w-full px-3 py-2 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper"
+                />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1">
-                  Customer Testimonial Content <span className="text-supreme-blue">*</span>
+                <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1">
+                  Designation / Role / Village
                 </label>
-                <textarea
-                  rows={3}
-                  value={content}
-                  onChange={(e) => setContent(e.target.value)}
-                  placeholder="Paste verified feedback provided by customer..."
-                  required
-                  className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
+                <input
+                  type="text"
+                  value={customerDesignation}
+                  onChange={(e) => setCustomerDesignation(e.target.value)}
+                  placeholder="e.g. Farmer / Kagal, Transport Operator / Kolhapur"
+                  className="w-full px-3 py-2 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper"
                 />
               </div>
 
-              <label className="flex items-center gap-2 pt-1 text-xs font-bold uppercase text-white cursor-pointer">
+              <div>
+                <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1">
+                  Vehicle or Battery Model
+                </label>
                 <input
-                  type="checkbox"
-                  checked={isPublished}
-                  onChange={(e) => setIsPublished(e.target.checked)}
-                  className="w-4 h-4 rounded text-supreme-blue bg-supreme-dark border-supreme-border"
+                  type="text"
+                  value={vehicleOrBatteryModel}
+                  onChange={(e) => setVehicleOrBatteryModel(e.target.value)}
+                  placeholder="e.g. Mahindra Tractor (Amaron Pro), Swift VDi"
+                  className="w-full px-3 py-2 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper"
                 />
-                <span>Published & Visible on Website</span>
-              </label>
+              </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-supreme-border">
+              <div>
+                <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1">
+                  Rating (1 to 5 Stars)
+                </label>
+                <select
+                  value={rating}
+                  onChange={(e) => setRating(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper"
+                >
+                  <option value="5">★★★★★ (5 Stars)</option>
+                  <option value="4">★★★★☆ (4 Stars)</option>
+                  <option value="3">★★★☆☆ (3 Stars)</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1">
+                  Feedback Content <span className="text-supreme-copper">*</span>
+                </label>
+                <textarea
+                  rows={4}
+                  required
+                  value={content}
+                  onChange={(e) => setContent(e.target.value)}
+                  placeholder="Quote customer experience with diagnostic accuracy, battery longevity, armature work..."
+                  className="w-full px-3 py-2 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper font-sans"
+                />
+              </div>
+
+              <div className="flex items-center gap-3 pt-2">
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={isPublished}
+                    onChange={(e) => setIsPublished(e.target.checked)}
+                    className="w-4 h-4 rounded text-supreme-copper focus:ring-0"
+                  />
+                  <span className="text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal">
+                    Published on Website
+                  </span>
+                </label>
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-4 border-t border-[#EAE4D7]">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-lg text-xs font-bold uppercase bg-supreme-surface text-supreme-silver border border-supreme-border"
+                  className="px-4 py-2 rounded-xs text-xs font-heading font-bold uppercase tracking-wider bg-white hover:bg-[#FAF7F0] text-supreme-grey border border-[#D5CDC0]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-lg text-xs font-bold uppercase bg-supreme-blue hover:bg-supreme-blue-hover text-white shadow-glow-blue-sm"
+                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xs text-xs font-heading font-bold uppercase tracking-wider bg-supreme-copper hover:bg-supreme-copper-hover text-supreme-ivory transition-colors shadow-copper"
                 >
                   Save Review
                 </button>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Camera, Plus, Trash2, Eye, EyeOff, Upload, AlertCircle, X } from 'lucide-react';
+import { Camera, Plus, Trash2, Eye, EyeOff, Upload, AlertCircle, X, Sparkles } from 'lucide-react';
 import api from '../../services/api';
 import { GalleryImage } from '../../types';
 
@@ -108,13 +108,16 @@ export const AdminGallery: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D5CDC0] pb-6">
         <div>
-          <h1 className="text-3xl font-heading font-extrabold uppercase text-white">
-            Gallery Management
+          <span className="text-xs font-heading font-bold uppercase tracking-badge text-supreme-copper block">
+            Visual Documentation
+          </span>
+          <h1 className="text-3xl font-heading font-extrabold uppercase text-supreme-charcoal tracking-tight">
+            Workshop Gallery Management
           </h1>
-          <p className="text-xs text-supreme-grey mt-0.5">
-            Upload and organize authentic workshop, diagnostics, and battery installation images
+          <p className="text-xs text-supreme-grey mt-0.5 font-sans">
+            Upload and organize authentic photography of repair benches, armature rewinding, and battery bays.
           </p>
         </div>
 
@@ -126,22 +129,22 @@ export const AdminGallery: React.FC = () => {
             setErrorMessage(null);
             setIsModalOpen(true);
           }}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-supreme-blue hover:bg-supreme-blue-hover text-white transition-all shadow-glow-blue-sm"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xs text-xs font-heading font-bold uppercase tracking-wider bg-supreme-copper hover:bg-supreme-copper-hover text-supreme-ivory transition-colors shadow-copper"
         >
           <Plus className="w-4 h-4" />
-          <span>Upload Image</span>
+          <span>Upload Photograph</span>
         </button>
       </div>
 
       {errorMessage && (
-        <div className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-center gap-2">
+        <div className="p-3.5 rounded-xs bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 flex-shrink-0" />
           <span>{errorMessage}</span>
         </div>
       )}
 
       {successMessage && (
-        <div className="p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-2">
+        <div className="p-3.5 rounded-xs bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs flex items-center gap-2">
           <Camera className="w-4 h-4 flex-shrink-0" />
           <span>{successMessage}</span>
         </div>
@@ -149,55 +152,63 @@ export const AdminGallery: React.FC = () => {
 
       {/* Gallery Cards Grid */}
       {loading ? (
-        <div className="text-center py-20 text-supreme-silver text-xs uppercase tracking-wider">
+        <div className="text-center py-20 text-supreme-grey text-xs font-heading uppercase tracking-wider">
           Loading gallery items...
         </div>
       ) : images.length === 0 ? (
-        <div className="text-center py-16 bg-supreme-charcoal border border-supreme-border rounded-xl text-supreme-grey text-xs">
-          No gallery images uploaded yet.
+        <div className="text-center py-16 bg-white border border-[#D5CDC0] rounded-sm text-supreme-grey text-xs font-sans shadow-sm">
+          No gallery images uploaded yet. Curated high-resolution documentary photographs are rendered automatically on public pages.
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {images.map((img) => (
             <div
               key={img.id}
-              className="bg-supreme-charcoal border border-supreme-border rounded-xl overflow-hidden p-4 flex flex-col justify-between space-y-3 shadow-sm hover:border-supreme-blue/40 transition-colors"
+              className="bg-white border border-[#D5CDC0] rounded-sm overflow-hidden p-4 flex flex-col justify-between space-y-3 shadow-sm hover:border-supreme-copper transition-colors"
             >
-              <div className="aspect-video rounded-lg bg-supreme-surface border border-supreme-border flex items-center justify-center relative overflow-hidden">
-                <Camera className="w-8 h-8 text-supreme-blue" />
-                <span className="absolute top-2 left-2 text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-supreme-dark/80 text-supreme-silver border border-supreme-border">
+              <div className="aspect-video rounded-xs bg-supreme-charcoal border border-supreme-charcoal-border flex items-center justify-center relative overflow-hidden">
+                <img
+                  src={img.imageUrl}
+                  alt={img.title}
+                  className="w-full h-full object-cover filter contrast-105"
+                  onError={(e) => {
+                    // Fallback to placeholder if broken
+                    (e.target as HTMLElement).style.display = 'none';
+                  }}
+                />
+                <span className="absolute top-2 left-2 text-[9px] uppercase font-heading font-bold tracking-wider px-2 py-0.5 rounded-xs bg-supreme-dark/90 text-supreme-silver border border-supreme-charcoal-border">
                   {img.category || 'Workshop'}
                 </span>
               </div>
 
               <div>
-                <h4 className="font-heading font-bold text-sm text-white line-clamp-1">
+                <h4 className="font-heading font-bold text-sm text-supreme-charcoal uppercase line-clamp-1">
                   {img.title}
                 </h4>
-                {img.description && (
-                  <p className="text-[11px] text-supreme-grey line-clamp-2 mt-1">
-                    {img.description}
+                {(img.caption || img.description) && (
+                  <p className="text-[11px] text-supreme-grey line-clamp-2 mt-1 font-sans">
+                    {img.caption || img.description}
                   </p>
                 )}
-                <span className="text-[9px] text-supreme-muted font-mono block mt-2">
-                  Ref: {img.imageUrl}
+                <span className="text-[9px] text-supreme-grey font-mono block mt-2 truncate">
+                  {img.imageUrl}
                 </span>
               </div>
 
-              <div className="pt-2 border-t border-supreme-border/60 flex items-center justify-between">
+              <div className="pt-2 border-t border-[#EAE4D7] flex items-center justify-between">
                 <span
-                  className={`text-[9px] font-bold uppercase px-2 py-0.5 rounded ${
+                  className={`text-[9px] font-heading font-bold uppercase px-2 py-0.5 rounded-xs ${
                     img.isPublished
-                      ? 'bg-emerald-500/10 text-emerald-400'
-                      : 'bg-supreme-muted/20 text-supreme-muted'
+                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-300'
+                      : 'bg-gray-100 text-gray-500 border border-gray-200'
                   }`}
                 >
-                  {img.isPublished ? 'Published' : 'Hidden'}
+                  {img.isPublished ? 'Live' : 'Hidden'}
                 </span>
 
                 <button
                   onClick={() => handleDelete(img.id, img.title)}
-                  className="p-1.5 rounded hover:bg-rose-500/20 text-rose-400"
+                  className="p-1.5 rounded-xs hover:bg-red-50 text-red-600"
                   title="Delete Image"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -211,14 +222,14 @@ export const AdminGallery: React.FC = () => {
       {/* Upload Image Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-supreme-charcoal border border-supreme-border rounded-xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative">
-            <div className="flex items-center justify-between border-b border-supreme-border pb-3">
-              <h3 className="font-heading font-bold text-lg uppercase tracking-wider text-white">
+          <div className="bg-white border border-[#D5CDC0] rounded-sm max-w-lg w-full p-6 space-y-4 shadow-2xl relative text-supreme-charcoal">
+            <div className="flex items-center justify-between border-b border-[#EAE4D7] pb-3">
+              <h3 className="font-heading font-bold text-lg uppercase tracking-wider text-supreme-charcoal">
                 Add Gallery Photograph
               </h3>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="text-supreme-grey hover:text-white"
+                className="text-supreme-grey hover:text-supreme-charcoal"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -226,8 +237,8 @@ export const AdminGallery: React.FC = () => {
 
             <form onSubmit={handleCreateImage} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1">
-                  Image Title <span className="text-supreme-blue">*</span>
+                <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1">
+                  Photograph Title <span className="text-supreme-copper">*</span>
                 </label>
                 <input
                   type="text"
@@ -235,80 +246,83 @@ export const AdminGallery: React.FC = () => {
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Starter Motor Testing Bench"
                   required
-                  className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
+                  className="w-full px-3 py-2 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1">
-                  Category
+                <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1">
+                  Category Tag
                 </label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
+                  className="w-full px-3 py-2 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs font-heading uppercase focus:outline-none focus:border-supreme-copper"
                 >
-                  <option value="Workshop">Workshop & Diagnostic Bench</option>
+                  <option value="Workshop">Workshop</option>
                   <option value="Repairs">Repairs & Armature</option>
-                  <option value="Batteries">Battery Stock & Verification</option>
-                  <option value="Vehicles">Vehicles & Heavy Equipment</option>
+                  <option value="Batteries">Batteries & Charging</option>
+                  <option value="Vehicles">Customer Vehicles & Farm</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1">
-                  Description <span className="text-supreme-muted font-normal">(Optional)</span>
-                </label>
-                <textarea
-                  rows={2}
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Brief context regarding equipment or procedure shown..."
-                  className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue"
-                />
-              </div>
-
-              {/* Upload Input */}
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1">
-                  Upload Physical File (JPG, PNG, WebP)
+                <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1">
+                  Upload Image File (JPG, PNG, WebP)
                 </label>
                 <input
                   type="file"
                   accept="image/png,image/jpeg,image/webp"
                   onChange={handleFileUpload}
                   disabled={uploading}
-                  className="block w-full text-xs text-supreme-silver file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:uppercase file:bg-supreme-blue file:text-white hover:file:bg-supreme-blue-hover file:cursor-pointer"
+                  className="block w-full text-xs text-supreme-grey file:mr-4 file:py-2 file:px-4 file:rounded-xs file:border-0 file:text-xs file:font-heading file:font-bold file:uppercase file:bg-supreme-charcoal file:text-supreme-ivory hover:file:bg-supreme-copper file:cursor-pointer transition-colors"
                 />
-                {uploading && <p className="text-xs text-supreme-blue mt-1">Uploading image...</p>}
+                {uploading && (
+                  <p className="text-supreme-copper text-xs mt-1 font-heading uppercase">Uploading image...</p>
+                )}
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-supreme-silver mb-1">
-                  Or Image Reference URL
+                <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1">
+                  Or Direct Image Path / URL <span className="text-supreme-copper">*</span>
                 </label>
                 <input
                   type="text"
                   value={imageUrl}
                   onChange={(e) => setImageUrl(e.target.value)}
-                  placeholder="/gallery/sample.jpg"
-                  className="w-full px-3 py-2 rounded-lg bg-supreme-surface border border-supreme-border text-white text-xs focus:outline-none focus:border-supreme-blue font-mono"
+                  placeholder="https://... or /uploads/..."
+                  required
+                  className="w-full px-3 py-2 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs font-mono focus:outline-none focus:border-supreme-copper"
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-supreme-border">
+              <div>
+                <label className="block text-xs font-heading font-bold uppercase tracking-wider text-supreme-charcoal mb-1">
+                  Caption / Description
+                </label>
+                <textarea
+                  rows={2}
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="Brief details about the equipment or operation shown..."
+                  className="w-full px-3 py-2 rounded-xs bg-[#FAF7F0] border border-[#D5CDC0] text-supreme-charcoal text-xs focus:outline-none focus:border-supreme-copper font-sans"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-4 border-t border-[#EAE4D7]">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-lg text-xs font-bold uppercase bg-supreme-surface text-supreme-silver border border-supreme-border"
+                  className="px-4 py-2 rounded-xs text-xs font-heading font-bold uppercase tracking-wider bg-white hover:bg-[#FAF7F0] text-supreme-grey border border-[#D5CDC0]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-lg text-xs font-bold uppercase bg-supreme-blue hover:bg-supreme-blue-hover text-white shadow-glow-blue-sm"
+                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xs text-xs font-heading font-bold uppercase tracking-wider bg-supreme-copper hover:bg-supreme-copper-hover text-supreme-ivory transition-colors shadow-copper"
                 >
-                  Save Gallery Item
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Save Image</span>
                 </button>
               </div>
             </form>
