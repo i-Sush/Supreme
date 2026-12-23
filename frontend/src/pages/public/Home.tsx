@@ -91,14 +91,14 @@ export const Home: React.FC = () => {
     galleryImages.length > 0
       ? galleryImages
       : IMAGES.gallery.map((photo, idx) => ({
-          id: `placeholder-${idx}`,
-          title: photo.title,
-          imageUrl: photo.url,
-          category: photo.category,
-          isPublished: true,
-          sortOrder: idx,
-          createdAt: '',
-        }));
+        id: `placeholder-${idx}`,
+        title: photo.title,
+        imageUrl: photo.url,
+        category: photo.category,
+        isPublished: true,
+        sortOrder: idx,
+        createdAt: '',
+      }));
 
   return (
     <div className="space-y-0">
@@ -191,7 +191,7 @@ export const Home: React.FC = () => {
                     Craft Lineage
                   </span>
                   <span className="text-sm font-medium text-supreme-ink">
-                    Father Began at Age 17
+                    Since 17
                   </span>
                 </div>
                 <div className="col-span-2 sm:col-span-1">
@@ -517,9 +517,8 @@ export const Home: React.FC = () => {
 
                     <div className="relative z-10 p-6 sm:p-8 space-y-3">
                       <h3
-                        className={`font-heading text-supreme-white ${
-                          isHeroService ? 'text-3xl sm:text-4xl' : 'text-2xl'
-                        }`}
+                        className={`font-heading text-supreme-white ${isHeroService ? 'text-3xl sm:text-4xl' : 'text-2xl'
+                          }`}
                       >
                         {service.name}
                       </h3>
@@ -657,11 +656,10 @@ export const Home: React.FC = () => {
                           {product.brand?.name}
                         </span>
                         <span
-                          className={`absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-sans font-semibold uppercase ${
-                            product.isAvailable
-                              ? 'bg-supreme-white/95 text-supreme-ink border border-supreme-ink/15'
-                              : 'bg-supreme-ink/90 text-supreme-coral-red border border-supreme-coral-red/40'
-                          }`}
+                          className={`absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-sans font-semibold uppercase ${product.isAvailable
+                            ? 'bg-supreme-white/95 text-supreme-ink border border-supreme-ink/15'
+                            : 'bg-supreme-ink/90 text-supreme-coral-red border border-supreme-coral-red/40'
+                            }`}
                         >
                           {product.isAvailable ? (
                             <CheckCircle2 className="w-3 h-3 text-supreme-deep-red" />
@@ -877,9 +875,8 @@ export const Home: React.FC = () => {
                 type="button"
                 key={photo.id}
                 onClick={() => setActiveLightbox(photo)}
-                className={`text-left group relative overflow-hidden rounded-2xl bg-supreme-obsidian border border-supreme-obsidian-border cursor-pointer shadow-dark-panel ${
-                  idx === 0 || idx === 3 ? 'lg:col-span-2 aspect-[16/9]' : 'aspect-square'
-                }`}
+                className={`text-left group relative overflow-hidden rounded-2xl bg-supreme-obsidian border border-supreme-obsidian-border cursor-pointer shadow-dark-panel ${idx === 0 || idx === 3 ? 'lg:col-span-2 aspect-[16/9]' : 'aspect-square'
+                  }`}
               >
                 <img
                   src={photo.imageUrl}

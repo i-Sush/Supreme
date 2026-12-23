@@ -223,15 +223,14 @@ export const AdminDashboard: React.FC = () => {
                       value={enq.status}
                       onChange={(e) => handleQuickStatusChange(enq.id, e.target.value)}
                       aria-label="Enquiry status"
-                      className={`text-[10px] font-heading font-bold uppercase rounded-xs px-2 py-1 border cursor-pointer ${
-                        enq.status === 'PENDING'
-                          ? 'bg-amber-50 text-amber-700 border-amber-300'
-                          : enq.status === 'CONTACTED'
+                      className={`text-[10px] font-heading font-bold uppercase rounded-xs px-2 py-1 border cursor-pointer ${enq.status === 'PENDING'
+                        ? 'bg-amber-50 text-amber-700 border-amber-300'
+                        : enq.status === 'CONTACTED'
                           ? 'bg-sky-50 text-sky-700 border-sky-300'
                           : enq.status === 'COMPLETED'
-                          ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
-                          : 'bg-rose-50 text-rose-700 border-rose-300'
-                      }`}
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
+                            : 'bg-rose-50 text-rose-700 border-rose-300'
+                        }`}
                     >
                       <option value="PENDING">PENDING</option>
                       <option value="CONTACTED">CONTACTED</option>
@@ -288,11 +287,10 @@ export const AdminDashboard: React.FC = () => {
                       {prod.capacityAh || '12V'}
                     </span>
                     <span
-                      className={`text-[9px] font-heading uppercase px-1.5 py-0.5 rounded-xs ${
-                        prod.isAvailable
-                          ? 'bg-emerald-50 text-emerald-700'
-                          : 'bg-amber-50 text-amber-700'
-                      }`}
+                      className={`text-[9px] font-heading uppercase px-1.5 py-0.5 rounded-xs ${prod.isAvailable
+                        ? 'bg-emerald-50 text-emerald-700'
+                        : 'bg-amber-50 text-amber-700'
+                        }`}
                     >
                       {prod.isAvailable ? 'In Stock' : 'Order'}
                     </span>

@@ -178,22 +178,20 @@ export const AdminUsers: React.FC = () => {
                     <td className="py-3.5 px-4 font-mono text-supreme-grey">{u.email}</td>
                     <td className="py-3.5 px-4">
                       <span
-                        className={`px-2 py-0.5 rounded-xs text-[10px] font-heading font-bold uppercase ${
-                          u.role === 'SUPERADMIN'
-                            ? 'bg-supreme-green/15 text-supreme-green border border-supreme-green/30'
-                            : 'bg-[#EAE4D7] text-supreme-charcoal border border-[#D5CDC0]'
-                        }`}
+                        className={`px-2 py-0.5 rounded-xs text-[10px] font-heading font-bold uppercase ${u.role === 'SUPERADMIN'
+                          ? 'bg-supreme-green/15 text-supreme-green border border-supreme-green/30'
+                          : 'bg-[#EAE4D7] text-supreme-charcoal border border-[#D5CDC0]'
+                          }`}
                       >
                         {u.role}
                       </span>
                     </td>
                     <td className="py-3.5 px-4">
                       <span
-                        className={`px-2 py-0.5 rounded-xs text-[10px] font-heading font-bold uppercase ${
-                          u.isActive
-                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-300'
-                            : 'bg-gray-100 text-gray-500 border border-gray-200'
-                        }`}
+                        className={`px-2 py-0.5 rounded-xs text-[10px] font-heading font-bold uppercase ${u.isActive
+                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-300'
+                          : 'bg-gray-100 text-gray-500 border border-gray-200'
+                          }`}
                       >
                         {u.isActive ? 'Active' : 'Disabled'}
                       </span>

@@ -13,6 +13,7 @@ import Batteries from './pages/public/Batteries';
 import ProductDetails from './pages/public/ProductDetails';
 import Gallery from './pages/public/Gallery';
 import Contact from './pages/public/Contact';
+import Concepts from './pages/public/Concepts';
 
 // Admin Layout & Pages
 import AdminLogin from './pages/admin/AdminLogin';
@@ -54,7 +55,10 @@ export const App: React.FC = () => {
         <AuthProvider>
           <SettingsProvider>
             <Routes>
-              {/* Public Website Routes */}
+              {/* Temporary Hero Concepts Preview Route */}
+            <Route path="/concepts" element={<Concepts />} />
+
+            {/* Public Website Routes */}
               <Route element={<PublicLayout />}>
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />

@@ -55,8 +55,8 @@ export const Contact: React.FC = () => {
       serviceInterested: prefilledProduct
         ? `Battery: ${prefilledProduct}`
         : prefilledService
-        ? `Service: ${prefilledService}`
-        : '',
+          ? `Service: ${prefilledService}`
+          : '',
       vehicleType: '',
       message: '',
     },

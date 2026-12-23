@@ -197,11 +197,10 @@ export const AdminGallery: React.FC = () => {
 
               <div className="pt-2 border-t border-[#EAE4D7] flex items-center justify-between">
                 <span
-                  className={`text-[9px] font-heading font-bold uppercase px-2 py-0.5 rounded-xs ${
-                    img.isPublished
-                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-300'
-                      : 'bg-gray-100 text-gray-500 border border-gray-200'
-                  }`}
+                  className={`text-[9px] font-heading font-bold uppercase px-2 py-0.5 rounded-xs ${img.isPublished
+                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-300'
+                    : 'bg-gray-100 text-gray-500 border border-gray-200'
+                    }`}
                 >
                   {img.isPublished ? 'Live' : 'Hidden'}
                 </span>
